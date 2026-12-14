@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media Intelligence &amp; AI Analytics Platform</title>
+<meta name="description" content="Social media analytics with sentiment analysis, topic and trend detection, negative-spike alerts, best posting times and an engagement predictor. Upload your own posts CSV or use demo data. Runs in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">Pulse Social <span>analytics platform</span></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="sentiment">Sentiment &amp; topics</button>
+    <button role="tab" aria-selected="false" data-tab="analyze">Analyze text</button>
+    <button role="tab" aria-selected="false" data-tab="optimize">Post optimizer</button>
+  </nav>
+</div></header>
+<div class="databar"><div class="wrap dbar">
+  <span id="datainfo"></span>
+  <label class="btn">Upload posts CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+  <button id="demo" class="btn" type="button">Use demo data</button>
+  <span id="msg" role="status"></span>
+</div></div>
+
+<main class="wrap">
+  <section id="tab-overview" class="tab">
+    <div id="kpis" class="kpis"></div>
+    <div class="card"><h2>Weekly engagement</h2><div id="weekly" class="chart"></div></div>
+    <div class="two">
+      <div class="card"><h2>Engagement rate by platform</h2><div id="plat"></div></div>
+      <div class="card"><h2>When posts perform best</h2><div id="heat" class="chart"></div><p id="best" class="small"></p></div>
+    </div>
+  </section>
+
+  <section id="tab-sentiment" class="tab" hidden>
+    <div class="card"><h2>Alerts</h2><div id="alerts"></div></div>
+    <div class="card"><h2>Weekly sentiment</h2><div id="sentchart" class="chart"></div>
+      <div class="legend"><span class="sw p"></span>Positive share <span class="sw n"></span>Negative share</div></div>
+    <div class="two">
+      <div class="card"><h2>Topics</h2><div class="scroll"><table id="topics"></table></div></div>
+      <div class="card"><h2>Trending terms (last 14 days vs the 14 before)</h2><div class="scroll"><table id="trend"></table></div></div>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Top hashtags</h2><div class="scroll"><table id="tags"></table></div></div>
+      <div class="card"><h2>Most engaging posts</h2><div class="scroll"><table id="top"></table></div></div>
+    </div>
+  </section>
+
+  <section id="tab-analyze" class="tab" hidden>
+    <h1>Analyze text</h1>
+    <p class="muted">Paste posts or comments, one per line. Sentiment, topic and hashtags are detected for each.</p>
+    <div class="card">
+      <textarea id="txt" rows="7" placeholder="Paste posts here, one per line…" aria-label="Posts to analyze"></textarea>
+      <div class="actions"><button id="go" class="btn primary" type="button">Analyze</button><button id="sample" class="btn" type="button">Use sample posts</button></div>
+    </div>
+    <div id="akpis" class="kpis"></div>
+    <div class="card" id="aout" hidden><div class="scroll"><table id="atable"></table></div></div>
+  </section>
+
+  <section id="tab-optimize" class="tab" hidden>
+    <h1>Post optimizer</h1>
+    <p class="muted" id="modelinfo"></p>
+    <div class="check-grid">
+      <div class="card">
+        <label class="block">Draft post<textarea id="d-text" rows="5">Loving the new cold brew from @lumocoffee, so smooth and fresh! #coffeelover</textarea></label>
+        <div class="form">
+          <label>Platform<select id="d-plat"></select></label>
+          <label>Day<select id="d-day"></select></label>
+          <label>Hour (0 to 23)<input id="d-hour" type="number" min="0" max="23" value="20"></label>
+          <label class="ck"><input id="d-media" type="checkbox" checked> Includes image or video</label>
+        </div>
+        <div class="actions"><button id="d-run" class="btn primary" type="button">Predict engagement</button></div>
+      </div>
+      <div class="card" id="d-out" aria-live="polite"><p class="muted">Write a draft and select Predict engagement.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">Demo data is synthetic and the brand is fictional. Sentiment is lexicon-based and works best on English text. MIT license.</footer>
+<script src="js/data.js"></script>
+<script src="js/nlp.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
